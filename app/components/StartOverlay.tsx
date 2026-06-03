@@ -14,6 +14,8 @@ const OPERATION_LABELS: { key: Operation; label: string }[] = [
   { key: "multiplication", label: "掛け算" },
 ];
 
+const QUESTION_PRESETS = [10, 50, 100] as const;
+
 export default function StartOverlay({ config, onConfigChange, onStart }: Props) {
   function toggleOperation(op: Operation) {
     const current = config.operations;
@@ -26,7 +28,7 @@ export default function StartOverlay({ config, onConfigChange, onStart }: Props)
   }
 
   function handleTotalChange(val: number) {
-    const clamped = Math.max(1, Math.min(99, val));
+    const clamped = Math.max(1, Math.min(999, val));
     onConfigChange({ totalQuestions: clamped });
   }
 
@@ -71,6 +73,27 @@ export default function StartOverlay({ config, onConfigChange, onStart }: Props)
           >
             出題数
           </label>
+
+          {/* Preset radio buttons */}
+          <div className="flex gap-4">
+            {QUESTION_PRESETS.map((preset) => (
+              <label
+                key={preset}
+                className="flex items-center gap-1.5 cursor-pointer select-none"
+              >
+                <input
+                  type="radio"
+                  name="questionPreset"
+                  className="w-4 h-4 accent-indigo-600 cursor-pointer"
+                  checked={config.totalQuestions === preset}
+                  onChange={() => handleTotalChange(preset)}
+                />
+                <span className="text-sm text-gray-700">{preset}問</span>
+              </label>
+            ))}
+          </div>
+
+          {/* Numeric input with stepper */}
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -84,10 +107,10 @@ export default function StartOverlay({ config, onConfigChange, onStart }: Props)
               id="totalQuestions"
               type="number"
               min={1}
-              max={99}
+              max={999}
               value={config.totalQuestions}
               onChange={(e) => handleTotalChange(parseInt(e.target.value, 10) || 1)}
-              className="w-16 text-center text-lg font-bold border border-gray-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="w-16 text-center text-lg font-bold text-gray-800 border border-gray-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
             <button
               type="button"

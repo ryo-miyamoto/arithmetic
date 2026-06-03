@@ -12,7 +12,7 @@ interface Props {
 }
 
 // Minimum interval between successive button presses (ms)
-const DEBOUNCE_MS = 150;
+const DEBOUNCE_MS = 75;
 
 // Numpad layout: rows of buttons
 // Row 1: 1 2 3

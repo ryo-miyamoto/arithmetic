@@ -193,12 +193,17 @@ export default function Home() {
           />
         </div>
 
-        {/* Pause overlay message */}
+        {/* Pause overlay — clickable resume button */}
         {isPaused && phase === "question" && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-            <span className="rounded-2xl bg-black/40 px-8 py-4 text-2xl font-extrabold text-white tracking-widest backdrop-blur-sm">
-              一時停止中
-            </span>
+          <div className="absolute inset-0 z-10 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={togglePause}
+              className="rounded-2xl bg-green-500 px-10 py-6 text-2xl font-extrabold text-white tracking-widest backdrop-blur-sm hover:bg-green-600 active:scale-95 transition-all"
+              aria-label="タイマーを再開する"
+            >
+              ▶ 再開
+            </button>
           </div>
         )}
       </main>
